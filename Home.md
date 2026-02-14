@@ -157,50 +157,61 @@ Trade-offs made:
 ## Architecture Decisions
 
 **Key technical choices:**
-1. Monorepo: FastAPI + Vite/React (TypeScript)
 
-Why:
-Clear separation between API logic and UI while keeping the project cohesive. FastAPI provides fast iteration and explicit typing. Vite + React offers a lightweight, modern frontend with minimal overhead.
+1. **Monorepo: FastAPI + Vite/React (TypeScript)**
 
-Alternatives considered:
-A single Flask app with server-rendered templates (simpler, but less modular).
-Next.js full-stack (more integrated, but heavier than necessary for MVP).
+* Why:
 
-2. Deterministic Scoring Module
+  Clear separation between API logic and UI while keeping the project cohesive. FastAPI provides fast iteration and explicit typing. Vite + React offers a lightweight, modern frontend with minimal overhead.
 
-Why:
-The scoring logic lives in explicit Python modules (scoring.py, heuristics.py) rather than inside prompts. This makes behaviour inspectable and testable.
+* Alternatives considered:
 
-Trade-offs:
-Enables transparency and debugging.
-Constrains nuance compared to ML-based scoring.
+  A single Flask app with server-rendered templates (simpler, but less modular).
+  Next.js full-stack (more integrated, but heavier than necessary for MVP).
 
-3. Subclaim Decomposition
+2. **Deterministic Scoring Module**
 
-Why:
-Vendor marketing copy often bundles multiple assertions. Breaking into subclaims allows the system to score the weakest element and surface the most suspicious component.
+* Why:
 
-Trade-offs:
-Simple sentence splitting is imperfect.
-A more sophisticated NLP pipeline would improve granularity but add complexity.
+  The scoring logic lives in explicit Python modules (scoring.py, heuristics.py) rather than inside prompts. This makes behaviour inspectable and testable.
 
-4. Seed Evidence + User Links
+* Trade-offs:
 
-Why:
-Evidence is treated as structured input, not scraped dynamically. This keeps the MVP deterministic and avoids crawling complexity.
+  Enables transparency and debugging.
+  Constrains nuance compared to ML-based scoring.
 
-Trade-offs:
-No automatic ingestion.
-Real-world evaluation requires manual curation.
+3. **Subclaim Decomposition**
 
-5. Reality Map (Maturity vs Impact)
+* **Why:**
 
-Why:
-A two-axis visual makes trade-offs obvious. High impact + low maturity is risky. High maturity + low impact is incremental. The quadrant framing forces clarity.
+  Vendor marketing copy often bundles multiple assertions. Breaking into subclaims allows the system to score the weakest element and surface the most suspicious component.
 
-Alternatives considered:
-Single composite score (simpler but hides trade-offs).
-Radar chart (more expressive but harder to interpret quickly).
+* **Trade-offs:**
+
+  Simple sentence splitting is imperfect.
+  A more sophisticated NLP pipeline would improve granularity but add complexity.
+
+4. **Seed Evidence + User Links**
+
+* **Why:**
+
+  Evidence is treated as structured input, not scraped dynamically. This keeps the MVP deterministic and avoids crawling complexity.
+
+* **Trade-offs:**
+
+  No automatic ingestion.
+  Real-world evaluation requires manual curation.
+
+5. **Reality Map (Maturity vs Impact)**
+
+* **Why:**
+
+  A two-axis visual makes trade-offs obvious. High impact + low maturity is risky. High maturity + low impact is incremental. The quadrant framing forces clarity.
+
+* **Alternatives considered:**
+
+  Single composite score (simpler but hides trade-offs).
+  Radar chart (more expressive but harder to interpret quickly).
 
 ---
 
@@ -208,34 +219,37 @@ Radar chart (more expressive but harder to interpret quickly).
 
 **Things I'm considering:**
 
-Structured testimonial ingestion (separate field for named customers, quotes, deployment context)
+*  Structured testimonial ingestion (separate field for named customers, quotes, deployment context)
 
- Evidence weighting based on source type (independent study > vendor blog > testimonial)
+*  Evidence weighting based on source type (independent study > vendor blog > testimonial)
 
- Improved keyword logic (ignore generic terms, add stopword filtering)
+*  Improved keyword logic (ignore generic terms, add stopword filtering)
 
- Automatic detection of quantitative claims (%, multipliers, ROI language)
+*  Automatic detection of quantitative claims (%, multipliers, ROI language)
 
- Batch export and comparative reporting for procurement reviews
+*  Batch export and comparative reporting for procurement reviews
 
- Optional semantic search or embedding-based evidence matching
+*  Optional semantic search or embedding-based evidence matching
 
- Adjustable scoring weights for different industries
+*  Adjustable scoring weights for different industries
 
-Things I'm explicitly NOT doing (for now):
+**Things I'm explicitly NOT doing (for now):**
 
-❌ Full web crawling and automated verification
-This quickly becomes a fact-checking engine rather than a structured rubric tool.
+* ❌ Full web crawling and automated verification
 
-❌ Black-box LLM verdict generation
-That would undermine transparency and reproducibility.
+  This quickly becomes a fact-checking engine rather than a structured rubric tool.
 
-❌ Turning this into a “fraud detector”
-The tool evaluates signal quality and maturity — it does not accuse vendors of deception.
+* ❌ Black-box LLM verdict generation
 
-❌ Over-optimising the UI
-The focus remains on evaluation logic, not marketing polish.
+  That would undermine transparency and reproducibility.
 
+* ❌ Turning this into a “fraud detector”
+
+  The tool evaluates signal quality and maturity — it does not accuse vendors of deception.
+
+* ❌ Over-optimising the UI
+
+  The focus remains on evaluation logic, not marketing polish.
 
 ---
 
