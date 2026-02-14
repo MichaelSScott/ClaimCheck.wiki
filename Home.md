@@ -100,6 +100,11 @@ evidence/search response should be typed
 Right now it returns dict with results. That’s fine, but you’ll get better stability if you add a response model (so the web UI and tests don’t drift).
 ```
 And so on, back and forth between me, ChatGPT and Codex. Day 1 I probably spent about 4 hours on it, Day 2 around 3 hours, Day 3 a couple more. 
+Day 4 (as I write) I haven't made any functional changes, just cleaned up the README and info pages, added the UI to GitHub pages. Wrote this.
+
+So I'm going to leave it there for now. There's plenty more could be done with this; adjusting score weights, improving evidence handling, and so on, but as it stands I think it has potential. 
+
+As apps go, this isn't sexy or world changing, but it demonstrates to me that I dont have to grind code, or even write tests, any more. A useful move up the abstraction ladder.
 
 ---
 
@@ -145,4 +150,4 @@ And so on, back and forth between me, ChatGPT and Codex. Day 1 I probably spent 
 
 ---
 
-*Last updated: [Date]*
+*Last updated: 14 Feb 2026*
