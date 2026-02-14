@@ -108,7 +108,7 @@ As apps go, this isn't sexy or world changing, but it demonstrates to me that I 
 
 ---
 
-`Unsurprisingly, I let ChatGPt write the rest of this page. Based on our conversation though, not AI guesswork`
+`Unsurprisingly, I let ChatGPt write the rest of this page. Based on our conversation though, not LLM guesswork`
 
 ***
 
