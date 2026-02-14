@@ -112,12 +112,41 @@ As apps go, this isn't sexy or world changing, but it demonstrates to me that I 
 
 **Core principles behind ClaimCheck:**
 
-[Describe your thinking - e.g., "simplicity over features", "performance-first", "developer experience focused", etc.]
+ClaimCheck is intentionally rule-based and explicit. The goal is not to “decide truth” using another model, but to apply a transparent scoring rubric to vendor claims and surface signals that a human reviewer can interrogate.
 
-**Trade-offs made:**
+The core principles are:
 
-- [Trade-off 1: what you chose and why]
-- [Trade-off 2: what you sacrificed and what you gained]
+* **Determinism over model magic.** The scoring logic is explicit, inspectable, and reproducible. The system does not generate verdicts from opaque prompts; it applies defined weights and heuristics.
+
+* **Claim-level analysis.** Evaluation happens at the level of individual claims and subclaims, not broad company reputation.
+
+* **Structured scepticism.** Absence of evidence is treated as a signal. Vague language is penalised. High-impact claims without production context trigger scrutiny.
+
+* **Human-in-the-loop by design.** The tool produces questions, cautions, and signals — not final judgments.
+
+* **MVP discipline.** Build the simplest working system first, then iterate with real-world examples.
+
+* **This is not a fact-checker.** It is a structured lens for examining delivery maturity and business impact claims.
+
+***
+
+Trade-offs made:
+
+* **Rules-based scoring instead of LLM evaluation.**
+
+  This sacrifices flexibility and nuance in favour of clarity, auditability, and predictable behaviour.
+
+* **Keyword matching instead of semantic search.**
+  
+  Faster to implement and easier to reason about, but prone to false positives from generic terms.
+
+* **Manual evidence seeding instead of web ingestion.**
+
+  Keeps the system simple and offline-capable, but limits real-world verification depth.
+
+* **Harsh by default.**
+
+  Vague or unsupported claims are scored conservatively. This biases toward scepticism rather than optimism.
 
 ---
 
