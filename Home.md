@@ -13,7 +13,7 @@ Just my notes so as not to clutter the main README.
 
 ## Background & Motivation
 
-There are so many ads and articles now for AI powered products that I figured were mostly bullshit, so i had a conversation
+There are so many ads and articles now for AI/LLM powered products that I figured were mostly bullshit, so i had a conversation
 with ChatGPT on the subject. I had a back and forth for maybe an hour on how to design an app that evaluated 
 marketing claims and arrived at the basics of what you see here. This was a few months ago. I didn't follow it up with
 an implementation as it was just a thought experiment. Then Codex 5.3 came out so I thought I'd see if I could produce 
@@ -232,6 +232,8 @@ Trade-offs made:
 *  Optional semantic search or embedding-based evidence matching
 
 *  Adjustable scoring weights for different industries
+
+*  Generalise for claims in general, not necessarily LLM specific. 
 
 **Things I'm explicitly NOT doing (for now):**
 
